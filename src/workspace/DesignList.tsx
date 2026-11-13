@@ -6,6 +6,7 @@ import {
   Ellipsis,
   ArrowUpRight,
   Upload,
+  Download,
   Link,
   Pencil,
   FolderInput,
@@ -217,6 +218,12 @@ export function DesignList({
                         <ArrowUpRight size={16} />
                         打开设计
                       </a>
+                      {ready && (
+                        <a href={`/api/designs/${encodeURIComponent(d.id)}/download`} download>
+                          <Download size={16} />
+                          下载 Sketch 原文件
+                        </a>
+                      )}
                       {canOverwriteFile(d) && (
                         <button aria-label="覆盖上传" onClick={() => beginUpload(d.id)}>
                           <Upload size={16} />

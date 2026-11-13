@@ -41,6 +41,8 @@ test('folder designs open space design paths and restrict write actions to edito
   const viewer = render([design]);
   assert.match(viewer, /href="\/spaces\/space\/designs\/design"/);
   assert.match(viewer, /复制链接/);
+  assert.match(viewer, /href="\/api\/designs\/design\/download" download=""/);
+  assert.match(viewer, /下载 Sketch 原文件/);
   assert.doesNotMatch(viewer, /覆盖上传|重命名设计|移动到文件夹|删除设计/);
   const editor = render([design], true);
   for (const label of ['覆盖上传', '重命名设计', '移动到文件夹', '删除设计'])

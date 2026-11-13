@@ -1,6 +1,7 @@
 import { fork, type ChildProcess } from 'node:child_process';
 import type { Store } from './db';
 import { PARSER_VERSION } from '../shared/document';
+import { collectGarbage, purgeUploadFiles } from './gc';
 export function artifactKey(hash: string) {
   return `${hash}-${PARSER_VERSION}`;
 }
@@ -8,13 +9,29 @@ export class Jobs {
   private timer?: ReturnType<typeof setInterval>;
   private child?: ChildProcess;
   private stopping = false;
+  private cleanup?: Promise<void>;
   constructor(private store: Store) {}
-  start() {
+  async start() {
     this.store.run("UPDATE uploads SET status='received' WHERE status='verifying'");
     this.store.run("UPDATE artifacts SET status='queued' WHERE status='running'");
+    await this.cleanStorage();
     this.timer = setInterval(() => this.tick(), 300);
     this.timer.unref();
     this.tick();
+  }
+  private cleanStorage(completed = true) {
+    const cleanup = completed
+      ? collectGarbage(this.store)
+      : purgeUploadFiles(
+          this.store.storage,
+          this.store.all("SELECT id FROM uploads WHERE status='failed'").map((u) => u.id),
+        );
+    this.cleanup = cleanup
+      .catch((error) => console.error('存储清理失败，将在下次处理完成或启动时重试', error))
+      .finally(() => {
+        this.cleanup = undefined;
+      });
+    return this.cleanup;
   }
   enqueue(hash: string) {
     const key = artifactKey(hash);
@@ -28,7 +45,7 @@ export class Jobs {
     return key;
   }
   private tick() {
-    if (this.child || this.stopping) return;
+    if (this.child || this.cleanup || this.stopping) return;
     const upload = this.store.one(
       "SELECT * FROM uploads WHERE status='received' ORDER BY created LIMIT 1",
     );
@@ -46,7 +63,8 @@ export class Jobs {
       upload ? '校验完整文件' : '准备查看数据',
       key,
     );
-    let settled = false,
+    let completed = false,
+      settled = false,
       verified = !upload;
     const child = fork(new URL('./worker.mjs', import.meta.url), [], {
       stdio: ['ignore', 'inherit', 'inherit', 'ipc'],
@@ -115,6 +133,7 @@ export class Jobs {
           );
         });
       } else if (message.type === 'done') {
+        completed = true;
         settled = true;
         this.store.transaction(() => {
           this.store.run(
@@ -135,6 +154,7 @@ export class Jobs {
     child.on('exit', () => {
       if (!this.stopping && !settled) failed('处理进程意外退出，可重新处理');
       this.child = undefined;
+      if (!this.stopping) void this.cleanStorage(completed);
     });
     child.send({
       root: this.store.storage.root,
@@ -153,5 +173,6 @@ export class Jobs {
         child.kill();
       });
     }
+    await this.cleanup;
   }
 }

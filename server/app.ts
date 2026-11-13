@@ -239,6 +239,26 @@ export async function createApp(options: {
       file: { name: design.filename, size: design.size },
     };
   });
+  app.get('/api/designs/:id/download', async (req: any, reply) => {
+    const { design } = designAccess(store, user(req), req.params.id);
+    if (design.status !== 'ready' || !design.hash) fail(409, '设计尚未处理完成');
+    const source = storage.object(design.hash);
+    try {
+      await fsp.access(source, fs.constants.R_OK);
+    } catch {
+      fail(404, '原始文件不存在');
+    }
+    const filename = design.filename,
+      ascii = filename.replace(/[^\x20-\x7e]|["\\]/g, '_') || 'design.sketch';
+    return reply
+      .type('application/octet-stream')
+      .header('Cache-Control', 'private, no-store')
+      .header(
+        'Content-Disposition',
+        `attachment; filename="${ascii}"; filename*=UTF-8''${encodeURIComponent(filename)}`,
+      )
+      .send(fs.createReadStream(source));
+  });
   app.get('/api/designs/:id/symbols', async (req: any) => {
     const { dir } = await ready(req);
     return JSON.parse(await fsp.readFile(path.join(dir, 'symbols.json'), 'utf8'));
@@ -496,6 +516,7 @@ export async function createApp(options: {
       t = store.one('SELECT * FROM uploads WHERE id=? AND user_id=?', req.params.id, u.id);
     if (!t) fail(404, '上传会话不存在');
     designAccess(store, u, t.design_id);
+    if (t.status === 'verified') return { ok: true };
     const upload = await fileStore.getUpload(t.id);
     if (upload.offset !== t.size) fail(409, '文件尚未完整接收');
     store.run("UPDATE uploads SET status='received' WHERE id=? AND status='uploading'", t.id);
@@ -532,7 +553,7 @@ export async function createApp(options: {
       return reply.type('text/html').send(fs.createReadStream(path.join(root, 'index.html')));
     });
   }
-  if (options.startJobs !== false) jobs.start();
+  if (options.startJobs !== false) await jobs.start();
   app.addHook('onClose', async () => {
     await jobs.stop();
     store.close();

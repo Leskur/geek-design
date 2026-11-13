@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import fs from 'node:fs';
 import { BlobWriter, TextReader, Uint8ArrayReader, ZipWriter } from '@zip.js/zip.js';
 import { createApp } from '../server/app';
 
@@ -77,7 +78,7 @@ test('space upload: register personal space, resume, overwrite, shared visibilit
         spaceId,
         ...(folderId ? { folderId } : {}),
         designId,
-        filename: 'example.sketch',
+        filename: '设计稿 "首页".sketch',
         sha256: hash,
         size: bytes.length,
       },
@@ -167,10 +168,29 @@ test('space upload: register personal space, resume, overwrite, shared visibilit
         (d: any) => d.id === rootUpload.design.id && d.folder_id == null,
       ),
     );
+    const updatedRootBytes = await fixture('Root updated'),
+      updatedRoot = await preflight(updatedRootBytes, shared.id, null, rootUpload.design.id);
+    assert.equal(updatedRoot.kind, 'upload');
+    await create(updatedRoot.ticket, updatedRootBytes.length);
+    await patch(updatedRoot.ticket, updatedRootBytes, 0);
+    await wait(rootUpload.design.id);
+    const oldRootHash = createHash('sha256').update(rootBytes).digest('hex');
+    for (let i = 0; i < 100 && fs.existsSync(server.storage.object(oldRootHash)); i++)
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    assert.equal(fs.existsSync(server.storage.object(oldRootHash)), false);
+    assert.equal(
+      fs.existsSync(server.storage.path('artifacts', `${oldRootHash}-sketch-core-2`)),
+      false,
+    );
+    assert.equal(fs.existsSync(server.storage.path('uploads', updatedRoot.ticket)), false);
+    assert.equal((await request('/uploads/' + updatedRoot.ticket + '/complete', {})).status, 200);
+    const currentRootDownload = await request('/designs/' + rootUpload.design.id + '/download');
+    assert.deepEqual(Buffer.from(await currentRootDownload.arrayBuffer()), updatedRootBytes);
 
     const first = await preflight(bytes, shared.id, folder.id);
     assert.equal(first.kind, 'upload');
     assert.ok(first.design.id);
+    assert.equal((await request('/designs/' + first.design.id + '/download')).status, 409);
     await create(first.ticket, bytes.length);
     const split = Math.floor(bytes.length / 2);
     await patch(first.ticket, bytes.subarray(0, split), 0);
@@ -204,6 +224,20 @@ test('space upload: register personal space, resume, overwrite, shared visibilit
       401,
     );
     assert.equal((await request('/tus/' + first.ticket)).status, 405);
+    const download = await request('/designs/' + first.design.id + '/download');
+    assert.equal(download.status, 200);
+    assert.match(download.headers.get('content-type') || '', /application\/octet-stream/);
+    assert.equal(download.headers.get('cache-control'), 'private, no-store');
+    assert.ok(
+      download.headers
+        .get('content-disposition')!
+        .includes(`filename*=UTF-8''${encodeURIComponent('设计稿 "首页".sketch')}`),
+    );
+    assert.deepEqual(Buffer.from(await download.arrayBuffer()), bytes);
+    assert.equal(
+      (await request('/designs/' + first.design.id + '/download', undefined, 'GET', '')).status,
+      401,
+    );
     const files = await json('/spaces/' + shared.id + '/designs');
     assert.equal(files[0].id, first.design.id);
     assert.equal(files[0].folder_name, 'Design');
@@ -231,6 +265,9 @@ test('space upload: register personal space, resume, overwrite, shared visibilit
     await patch(cross.ticket, poison, 0);
     const failed = await wait(cross.design.id, 'failed');
     assert.match(failed.error, /校验/);
+    for (let i = 0; i < 100 && fs.existsSync(server.storage.path('uploads', cross.ticket)); i++)
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    assert.equal(fs.existsSync(server.storage.path('uploads', cross.ticket)), false);
     assert.equal((await request('/designs/' + cross.design.id + '/manifest')).status, 409);
     assert.equal((await json('/designs/' + first.design.id)).status, 'ready');
 
@@ -256,6 +293,11 @@ test('space upload: register personal space, resume, overwrite, shared visibilit
     const signup = await request('/register', { username: 'viewer', password: 'view12' });
     assert.equal(signup.status, 200);
     const signupCookie = signup.headers.get('set-cookie')!.split(';')[0];
+    assert.equal(
+      (await request('/designs/' + first.design.id + '/download', undefined, 'GET', signupCookie))
+        .status,
+      404,
+    );
     const viewerSpaces = await json('/spaces', undefined, signupCookie);
     assert.equal(viewerSpaces.length, 1);
     assert.equal(viewerSpaces[0].kind, 'personal');
@@ -266,6 +308,14 @@ test('space upload: register personal space, resume, overwrite, shared visibilit
     );
     const login = await request('/login', { username: 'viewer', password: 'view12' });
     const viewerCookie = login.headers.get('set-cookie')!.split(';')[0];
+    const memberDownload = await request(
+      '/designs/' + first.design.id + '/download',
+      undefined,
+      'GET',
+      viewerCookie,
+    );
+    assert.equal(memberDownload.status, 200);
+    assert.deepEqual(Buffer.from(await memberDownload.arrayBuffer()), secondBytes);
     assert.equal(
       (await request('/designs/' + first.design.id + '/manifest', undefined, 'GET', viewerCookie))
         .status,

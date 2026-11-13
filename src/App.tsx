@@ -535,6 +535,18 @@ export function App() {
                 分享
               </button>
             )}
+            {doc.source === 'space' && doc.designId && (
+              <a
+                className="viewer-github"
+                href={`/api/designs/${encodeURIComponent(doc.designId)}/download`}
+                download={doc.file.name}
+                title="下载 Sketch 原文件"
+                aria-label="下载 Sketch 原文件"
+              >
+                <Download size={16} />
+                <span>下载源文件</span>
+              </a>
+            )}
             {doc && board && (
               <button
                 className="header-export primary"

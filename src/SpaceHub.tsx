@@ -26,6 +26,7 @@ import {
   List,
   Monitor,
   ArrowUpRight,
+  Download,
   X,
   LoaderCircle,
   CircleCheck,
@@ -1002,6 +1003,12 @@ export function SpaceHub() {
             <ArrowUpRight size={16} />
             打开设计
           </a>
+          {fileMenu.item.status === 'ready' && (
+            <a href={`/api/designs/${encodeURIComponent(fileMenu.item.id)}/download`} download>
+              <Download size={16} />
+              下载 Sketch 原文件
+            </a>
+          )}
           {canDeleteFile(fileMenu.item) && (
             <>
               <button disabled={active} onClick={() => requestEdit('design', fileMenu.item)}>
