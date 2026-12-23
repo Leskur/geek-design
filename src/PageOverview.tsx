@@ -85,6 +85,7 @@ function sharpPixels(board: Layer, cam: Camera, dpr: number, viewW: number, view
 }
 
 export function PageOverview({
+  theme,
   boards,
   pageId,
   pageName,
@@ -101,6 +102,7 @@ export function PageOverview({
   toolbarHost,
   zoomHost,
 }: {
+  theme: 'light' | 'dark';
   boards: Layer[];
   pageId: string;
   pageName: string;
@@ -257,7 +259,9 @@ export function PageOverview({
           ? '#9c84e3'
           : search && match
             ? '#9c84e3'
-            : '#d5d8e2';
+            : theme === 'dark'
+              ? '#55596b'
+              : '#d5d8e2';
       ctx.lineWidth = (boardSelected ? 2 : boardHovered ? 1.5 : 1) / cam.scale;
       if (boardHovered) ctx.setLineDash([4 / cam.scale, 3 / cam.scale]);
       ctx.strokeRect(f.x, f.y, f.width, f.height);
@@ -292,7 +296,16 @@ export function PageOverview({
       if (search && !match) continue;
       const x = f.x * cam.scale + cam.x,
         y = f.y * cam.scale + cam.y - 6;
-      ctx.fillStyle = boardSelected ? '#5b45c2' : hovered ? '#7055d8' : '#8f919f';
+      ctx.fillStyle =
+        theme === 'dark'
+          ? boardSelected || hovered
+            ? '#c1b5ff'
+            : '#adb1c0'
+          : boardSelected
+            ? '#5b45c2'
+            : hovered
+              ? '#7055d8'
+              : '#8f919f';
       ctx.textAlign = 'left';
       const label = ellipsisText(ctx, b.name, screenW);
       ctx.fillText(label, x, y);
@@ -303,7 +316,7 @@ export function PageOverview({
         });
     }
     if (!boards.length) {
-      ctx.fillStyle = '#8f919f';
+      ctx.fillStyle = theme === 'dark' ? '#adb1c0' : '#8f919f';
       ctx.font = '13px Inter, "Segoe UI", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -693,7 +706,7 @@ export function PageOverview({
   }, [doc]);
   useEffect(() => {
     schedulePaint();
-  }, [camera, boards, selectedId, selected, search, size, dragging]);
+  }, [camera, boards, selectedId, selected, search, size, dragging, theme]);
 
   function zoom(f: number) {
     const el = viewport.current;

@@ -1,0 +1,63 @@
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --dark-background: #14151a;
+  --dark-panel: #1b1d25;
+  --dark-raised: #242632;
+  --dark-border: #343744;
+  --dark-text: #e9eaf0;
+  --dark-muted: #adb1c0;
+  --dark-accent-text: #a99bff;
+  --dark-selected: #312952;
+  --dark-accent-border: #63548d;
+  --dark-checker-dark: #242632;
+  --dark-checker-light: #343744;
+  --dark-danger-text: #ff9da9;
+  --dark-danger-bg: #3d252d;
+  --dark-danger-border: #824655;
+  --dark-success-text: #9bd9b4;
+  --dark-success-bg: #20392f;
+  --dark-shadow: #0006;
+  background: var(--dark-background);
+}
+
+.theme-control,
+.viewer-header-actions .theme-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  min-height: 30px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dark-muted, #646b7b);
+  cursor: pointer;
+}
+
+.theme-control > svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.theme-control:hover {
+  background: var(--dark-selected, #ece9ff);
+  color: var(--dark-accent-text, #6554d9);
+}
+
+.theme-control:focus-visible {
+  outline: 2px solid #7962ec;
+  outline-offset: 2px;
+}
+
+.local-theme-control {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+}

@@ -147,6 +147,7 @@ export function Ruler({ distance: d, scale }: { distance: Distance; scale: numbe
 }
 
 export function Canvas({
+  theme,
   doc,
   scene,
   board,
@@ -161,6 +162,7 @@ export function Canvas({
   cameras,
   cameraKey,
 }: {
+  theme: 'light' | 'dark';
   doc: DocumentSource;
   scene: Scene | null;
   board: Layer;
@@ -254,6 +256,11 @@ export function Canvas({
     ctx.setTransform(dpr * cam.scale, 0, 0, dpr * cam.scale, dpr * cam.x, dpr * cam.y);
     const picture = root ? detailPicture(root, cam.scale, dpr) : null;
     if (picture) ctx.drawImage(picture, 0, 0, frame.width, frame.height);
+    if (picture && theme === 'dark') {
+      ctx.strokeStyle = '#55596b';
+      ctx.lineWidth = 1 / cam.scale;
+      ctx.strokeRect(0, 0, frame.width, frame.height);
+    }
     if (overlay.selectedEntry)
       strokePolygon(ctx, overlay.selectedEntry.corners, '#7656e8', 1.5 / cam.scale);
     if (
@@ -268,7 +275,7 @@ export function Canvas({
       ]);
     for (const d of overlay.distances) paintRuler(ctx, d, cam.scale);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#8f919f';
+    ctx.fillStyle = theme === 'dark' ? '#adb1c0' : '#8f919f';
     ctx.font = '10px Inter, "Segoe UI", sans-serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'bottom';
@@ -396,6 +403,7 @@ export function Canvas({
     frame.height,
     bg,
     board.name,
+    theme,
     root,
   ]);
   useEffect(() => {

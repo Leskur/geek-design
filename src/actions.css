@@ -2,11 +2,11 @@
   position: fixed;
   z-index: 2000;
   min-width: 176px;
-  background: #fff;
-  border: 1px solid #d8d9e1;
+  background: var(--dark-panel, #fff);
+  border: 1px solid var(--dark-border, #d8d9e1);
   border-radius: 9px;
   padding: 5px;
-  box-shadow: 0 8px 30px #20203122;
+  box-shadow: 0 8px 30px var(--dark-shadow, #20203122);
 }
 .gd-context-menu a,
 .gd-context-menu button {
@@ -21,18 +21,18 @@
   text-align: left;
   border-radius: 5px;
   font-size: 12px;
-  color: #424451;
+  color: var(--dark-text, #424451);
 }
 .gd-context-menu a:hover,
 .gd-context-menu button:hover,
 .gd-context-menu a:focus-visible,
 .gd-context-menu button:focus-visible {
-  background: #f0edf8;
+  background: var(--dark-raised, #f0edf8);
   outline: none;
 }
 .gd-context-menu .danger,
 .wb-file-menu .danger {
-  color: #be3347;
+  color: var(--dark-danger-text, #be3347);
 }
 .gd-project-row {
   position: relative;
@@ -52,7 +52,7 @@
 }
 .wb-team-tree .wb-tree-heading {
   margin: 22px 8px 9px;
-  color: #686a79;
+  color: var(--dark-muted, #686a79);
   font-size: 11px;
   letter-spacing: 0;
 }
@@ -63,11 +63,11 @@
 .gd-delete-body p {
   font-size: 13px;
   line-height: 1.9;
-  color: #454754;
+  color: var(--dark-text, #454754);
 }
 .gd-delete-note {
   font-size: 11px !important;
-  color: #777b88 !important;
+  color: var(--dark-muted, #777b88) !important;
 }
 .gd-danger-button {
   display: flex;
@@ -86,7 +86,7 @@
 }
 .viewer-back {
   font-weight: 600 !important;
-  color: #4e416f !important;
+  color: var(--dark-accent-text, #4e416f) !important;
 }
 .gd-switch-files {
   display: grid;
@@ -100,23 +100,23 @@
   align-items: center;
   gap: 10px;
   padding: 14px 12px;
-  background: #f6f6fa;
-  border: 1px solid #e1e1e9;
+  background: var(--dark-raised, #f6f6fa);
+  border: 1px solid var(--dark-border, #e1e1e9);
   border-radius: 7px;
-  color: #353743;
+  color: var(--dark-text, #353743);
   text-decoration: none;
   font-size: 13px;
 }
 .gd-switch-files > a:hover {
   border-color: #8c79d4;
-  background: #f1eef9;
+  background: var(--dark-raised, #f1eef9);
 }
 .gd-switch-files > a > span {
   flex: 1;
 }
 .gd-switch-files small {
   font-size: 10px;
-  color: #717483;
+  color: var(--dark-muted, #717483);
 }
 .gd-switch-body > p {
   display: flex;

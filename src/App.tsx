@@ -16,6 +16,8 @@ import {
   Search,
   X,
   LoaderCircle,
+  Moon,
+  Sun,
 } from 'lucide-react';
 import React, {
   lazy,
@@ -60,6 +62,8 @@ import './actions.css';
 import './inspector.css';
 import './overview.css';
 import './cursor.css';
+import './appearance.css';
+import { useTheme } from './appearance';
 
 const AIExport = lazy(() => import('./AIExport').then((m) => ({ default: m.AIExport })));
 const SOURCE_REPO = 'https://github.com/Leskur/geek-design';
@@ -71,6 +75,7 @@ function GitHubIcon({ size = 16 }: { size?: number }) {
   );
 }
 export function App() {
+  const { theme, toggleTheme } = useTheme();
   const [zoomHost, setZoomHost] = useState<HTMLDivElement | null>(null);
   const [toolbarHost, setToolbarHost] = useState<HTMLDivElement | null>(null);
   const [doc, setDoc] = useState<DocumentSource | null>(null),
@@ -438,6 +443,17 @@ export function App() {
         </a>
       </main>
     );
+  const appearance = (
+    <button
+      type="button"
+      className="theme-control"
+      onClick={toggleTheme}
+      aria-label={theme === 'dark' ? '切换到浅色' : '切换到深色'}
+      title={theme === 'dark' ? '切换到浅色' : '切换到深色'}
+    >
+      {theme === 'dark' ? <Sun size={16} strokeWidth={1.8} /> : <Moon size={16} strokeWidth={1.8} />}
+    </button>
+  );
   if (route.kind === 'space') return <SpaceHub />;
   if (route.kind === 'missing')
     return (
@@ -506,6 +522,7 @@ export function App() {
           </div>
           <div className="viewer-toolbar" ref={setToolbarHost} />
           <div className="viewer-header-actions">
+            {appearance}
             {missingFonts > 0 && (
               <button
                 className="viewer-font-warning"
@@ -597,6 +614,7 @@ export function App() {
       />
       {!doc ? (
         <main className="welcome local-landing">
+          <div className="local-theme-control">{appearance}</div>
           <a
             className="local-github"
             href={SOURCE_REPO}
@@ -812,6 +830,7 @@ export function App() {
           </aside>
           {mode === 'overview' && page && cache ? (
             <PageOverview
+              theme={theme}
               toolbarHost={toolbarHost}
               zoomHost={zoomHost}
               boards={boards}
@@ -833,6 +852,7 @@ export function App() {
             />
           ) : board ? (
             <Canvas
+              theme={theme}
               key={`detail:${page?.do_objectID}:${board.do_objectID}`}
               cameras={cameras.current}
               cameraKey={`detail:${page?.do_objectID}:${board.do_objectID}`}

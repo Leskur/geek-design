@@ -19,7 +19,7 @@
   margin: 27px 8px 12px;
   font-size: 10px;
   letter-spacing: 0.7px;
-  color: #b0a5bb;
+  color: var(--dark-muted, #b0a5bb);
 }
 .wb-tree-heading > .wb-icon-button {
   width: 23px;
@@ -38,7 +38,7 @@
   border-radius: 6px;
 }
 .wb-tree-team-row:hover {
-  background: #faf7fd;
+  background: var(--dark-raised, #faf7fd);
 }
 .wb-tree-toggle {
   display: flex !important;
@@ -51,17 +51,17 @@
   border: 0;
   border-radius: 4px;
   background: transparent;
-  color: #b2a1c0;
+  color: var(--dark-muted, #b2a1c0);
 }
 .wb-tree-toggle:hover {
-  background: #eee7f6;
-  color: #8d6bae;
+  background: var(--dark-selected, #eee7f6);
+  color: var(--dark-accent-text, #8d6bae);
 }
 .wb-tree-team-name {
   font-size: 12px;
   font-weight: 500;
   text-decoration: none;
-  color: #82718f;
+  color: var(--dark-muted, #82718f);
   flex: 1;
   min-width: 0;
   white-space: nowrap;
@@ -70,7 +70,7 @@
   padding: 8px 4px;
 }
 .wb-tree-team.current > .wb-tree-team-row > .wb-tree-team-name {
-  color: #8864b3;
+  color: var(--dark-accent-text, #8864b3);
 }
 .wb-tree-menu {
   flex-shrink: 0;
@@ -89,15 +89,15 @@
   border-radius: 4px;
   width: 24px;
   height: 24px;
-  color: #bba9c8;
+  color: var(--dark-muted, #bba9c8);
 }
 .wb-tree-menu > summary::-webkit-details-marker {
   display: none;
 }
 .wb-tree-menu > summary:hover,
 .wb-tree-menu[open] > summary {
-  background: #eee7f6;
-  color: #8d6bae;
+  background: var(--dark-selected, #eee7f6);
+  color: var(--dark-accent-text, #8d6bae);
 }
 .wb-tree-menu > div {
   position: absolute;
@@ -105,11 +105,11 @@
   left: auto;
   top: 28px;
   min-width: 140px;
-  border: 1px solid #e4d9ee;
+  border: 1px solid var(--dark-border, #e4d9ee);
   border-radius: 8px;
   padding: 5px;
-  background: white;
-  box-shadow: 0 7px 25px #44305615;
+  background: var(--dark-panel, white);
+  box-shadow: 0 7px 25px var(--dark-shadow, #44305615);
 }
 .wb-tree-menu a,
 .wb-tree-menu button {
@@ -125,16 +125,16 @@
   text-decoration: none;
   white-space: nowrap;
   font-size: 11px !important;
-  color: #967da6;
+  color: var(--dark-accent-text, #967da6);
 }
 .wb-tree-menu a:hover,
 .wb-tree-menu button:hover {
-  background: #f5effb;
+  background: var(--dark-selected, #f5effb);
 }
 .wb-team-tree .wb-tree-projects {
   margin: 4px 0 7px 13px;
   padding: 0 0 0 11px;
-  border-left: 1px solid #eee7f5;
+  border-left: 1px solid var(--dark-border, #eee7f5);
 }
 .wb-tree-projects[hidden] {
   display: none;
@@ -152,15 +152,15 @@
   border-radius: 6px;
   background: transparent;
   font-size: 11px !important;
-  color: #a08aaf;
+  color: var(--dark-accent-text, #a08aaf);
   text-decoration: none;
 }
 .wb-tree-projects a:hover {
-  background: #f9f5fd;
+  background: var(--dark-raised, #f9f5fd);
 }
 .wb-tree-projects a.active {
-  background: #efebfc;
-  color: #8b65bc;
+  background: var(--dark-selected, #efebfc);
+  color: var(--dark-accent-text, #8b65bc);
 }
 .wb-tree-projects a > svg,
 .wb-tree-add > svg {
@@ -173,21 +173,21 @@
 }
 .wb-tree-projects .wb-tree-add {
   font-size: 10px !important;
-  color: #b6a1c4;
+  color: var(--dark-muted, #b6a1c4);
 }
 .wb-tree-projects .wb-tree-add:hover {
-  background: #f7f2fc;
-  color: #9d7db7;
+  background: var(--dark-raised, #f7f2fc);
+  color: var(--dark-accent-text, #9d7db7);
 }
 .wb-tree-empty {
   font-size: 10px;
-  color: #c2afcf;
+  color: var(--dark-muted, #c2afcf);
   padding: 10px 9px 6px;
 }
 .wb-tree-no-teams {
   font-size: 10px;
   line-height: 1.9;
-  color: #baabc7;
+  color: var(--dark-muted, #baabc7);
   padding: 8px;
 }
 .wb-sidebar-bottom {
