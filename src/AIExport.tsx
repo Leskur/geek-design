@@ -11,10 +11,8 @@ import {
 } from './ai-export';
 import './ai-export.css';
 const labels: { key: keyof ExportOptions; name: string; hint: string }[] = [
-  { key: 'preview', name: '预览图', hint: '可独立打开的 SVG，保留文字和内嵌图片' },
   { key: 'structure', name: '结构与样式数据', hint: '图层、文案、尺寸、样式和字体 · JSON' },
   { key: 'assets', name: '图片与图标资源', hint: '原始图片、矢量 SVG 和资源索引' },
-  { key: 'instructions', name: 'AI 实现说明', hint: '文件清单、实现要求与还原注意事项' },
   { key: 'html', name: 'HTML 参考页面', hint: '浏览器直接打开的静态视觉参考' },
 ];
 function saved(): ExportOptions {

@@ -56,19 +56,18 @@ test('partial package normalizes only root and includes selected content without
   assert.equal(design.root.layers[0].frame.x, 12);
   assert.equal(design.scope.originalFrame.x, 100);
   assert.equal(root.frame.x, 100);
-  assert.match(files.get('preview.svg')!, /translate\(12 8\)/);
   assert.match(files.get('index.html')!, /<!doctype html>/);
+  assert.match(files.get('index.html')!, /translate\(12 8\)/);
   assert.ok(files.has('assets/vector-001.svg'));
-  assert.match(files.get('README.md')!, /模块/);
+  assert.ok(!files.has('preview.svg'));
+  assert.ok(!files.has('README.md'));
   const manifest = JSON.parse(files.get('manifest.json')!);
   assert.deepEqual(manifest.files.sort(), [...files.keys()].sort());
 });
 test('content switches omit unchecked files and reject empty selection', async () => {
   const options = {
-    preview: false,
     structure: true,
     assets: false,
-    instructions: false,
     html: false,
   };
   const files = await entries(
