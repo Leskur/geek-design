@@ -96,7 +96,8 @@ function TreeNode({
         <button
           className="layer-tree-name"
           aria-current={active ? 'true' : undefined}
-          title={l.name}
+          data-tooltip={l.name}
+          data-tooltip-overflow
           onClick={() => choose(l)}
         >
           <Icon size={13} />

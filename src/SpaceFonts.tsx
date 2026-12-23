@@ -245,7 +245,7 @@ export function SpaceFonts({ space, me }: { space: any; me: { id: string } }) {
               <button
                 className="primary"
                 disabled={busy}
-                title="TTF、OTF、WOFF、WOFF2，单个不超过 20 MB"
+                data-tooltip="TTF、OTF、WOFF、WOFF2，单个不超过 20 MB"
                 onClick={() => input.current?.click()}
               >
                 {busy ? <LoaderCircle size={15} className="wb-spin" /> : <Upload size={15} />}
@@ -302,7 +302,7 @@ export function SpaceFonts({ space, me }: { space: any; me: { id: string } }) {
                             ? `收起 ${font.full_name}`
                             : `预览 ${font.full_name}`
                       }
-                      title={
+                      data-tooltip={
                         previewLoading.includes(font.id)
                           ? '加载中…'
                           : previews.includes(font.id)
@@ -323,7 +323,7 @@ export function SpaceFonts({ space, me }: { space: any; me: { id: string } }) {
                       className="wb-icon-button"
                       disabled={!!downloading}
                       aria-label={`下载字体 ${font.full_name}`}
-                      title={downloading === font.id ? '下载中…' : '下载'}
+                      data-tooltip={downloading === font.id ? '下载中…' : '下载'}
                       onClick={() => void downloadFont(font)}
                     >
                       {downloading === font.id ? (
@@ -375,7 +375,7 @@ export function SpaceFonts({ space, me }: { space: any; me: { id: string } }) {
               canUpload && (
                 <>
                   <button
-                    title="TTF、OTF、WOFF、WOFF2，单个不超过 20 MB"
+                    data-tooltip="TTF、OTF、WOFF、WOFF2，单个不超过 20 MB"
                     onClick={() => input.current?.click()}
                   >
                     <Upload size={15} />

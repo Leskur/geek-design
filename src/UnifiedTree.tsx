@@ -93,7 +93,8 @@ function BoardNode({
         <button
           className="unified-board-name"
           aria-label={`导航画板 ${b.name}`}
-          title={b.name}
+          data-tooltip={b.name}
+          data-tooltip-overflow
           onClick={() => onBoard(b)}
         >
           <Frame size={15} />

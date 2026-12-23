@@ -33,13 +33,13 @@ export function ZoomMenu({
       </button>
       {menu && (
         <ContextMenu position={menu} onClose={() => setMenu(null)}>
-          <button title="适合视图 (Ctrl + 0)" onClick={onFit}>
+          <button data-tooltip="适合视图 (Ctrl + 0)" onClick={onFit}>
             {fitLabel}
           </button>
           {[0.25, 0.5, 1, 1.5, 2].map((value) => (
             <button
               key={value}
-              title={value === 1 ? '原始大小 (Ctrl + 1)' : undefined}
+              data-tooltip={value === 1 ? '原始大小 (Ctrl + 1)' : undefined}
               onClick={() => onScale(value)}
             >
               <span className="zoom-menu-check">

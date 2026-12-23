@@ -66,7 +66,7 @@ const productMark = (
     href={SOURCE_REPO}
     target="_blank"
     rel="noopener noreferrer"
-    title="在 GitHub 打开"
+    data-tooltip="在 GitHub 打开"
     aria-label={`在 GitHub 打开 ${productLabel}`}
   >
     <GitHubIcon />
@@ -813,7 +813,7 @@ export function SpaceHub() {
                     <button
                       className="wb-icon-button"
                       aria-label="文件夹操作"
-                      title="文件夹操作"
+                      data-tooltip="文件夹操作"
                       onClick={(e) => {
                         const rect = e.currentTarget.getBoundingClientRect();
                         setFolderMenu({ x: rect.left, y: rect.bottom + 6 });

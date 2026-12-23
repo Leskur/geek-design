@@ -20,7 +20,7 @@ export function ViewerNavigation({
         type="button"
         className="viewer-back"
         aria-label="返回总览"
-        title="返回总览"
+        data-tooltip="返回总览"
         onClick={onOverview}
       >
         <ArrowLeft size={18} />
@@ -38,7 +38,7 @@ export function ViewerNavigation({
         ? '关闭设计，返回空间'
         : '关闭设计，返回工作台';
   return (
-    <a className="team-link viewer-back" href={href} aria-label={label} title={label}>
+    <a className="team-link viewer-back" href={href} aria-label={label} data-tooltip={label}>
       <X size={18} />
     </a>
   );

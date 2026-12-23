@@ -765,7 +765,7 @@ export function PageOverview({
           <button
             aria-label="默认工具"
             aria-pressed={true}
-            title="默认工具"
+            data-tooltip="默认工具"
             onClick={() => viewport.current?.focus({ preventScroll: true })}
           >
             <MousePointer2 size={18} />

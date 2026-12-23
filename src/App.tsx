@@ -449,7 +449,7 @@ export function App() {
       className="theme-control"
       onClick={toggleTheme}
       aria-label={theme === 'dark' ? '切换到浅色' : '切换到深色'}
-      title={theme === 'dark' ? '切换到浅色' : '切换到深色'}
+      data-tooltip={theme === 'dark' ? '切换到浅色' : '切换到深色'}
     >
       {theme === 'dark' ? <Sun size={16} strokeWidth={1.8} /> : <Moon size={16} strokeWidth={1.8} />}
     </button>
@@ -526,7 +526,7 @@ export function App() {
             {missingFonts > 0 && (
               <button
                 className="viewer-font-warning"
-                title={`当前页面缺少 ${missingFonts} 种字体，点击查看`}
+                data-tooltip={`当前页面缺少 ${missingFonts} 种字体，点击查看`}
                 aria-label={`当前页面缺少 ${missingFonts} 种字体，查看详情`}
                 onClick={() => setShowFonts(true)}
               >
@@ -536,7 +536,7 @@ export function App() {
             {doc?.source === 'space' && (
               <button
                 className="viewer-copy"
-                title="复制分享链接"
+                data-tooltip="复制分享链接"
                 aria-label="复制分享链接"
                 onClick={() =>
                   copy(
@@ -557,7 +557,7 @@ export function App() {
                 className="viewer-github"
                 href={`/api/designs/${encodeURIComponent(doc.designId)}/download`}
                 download={doc.file.name}
-                title="下载 Sketch 原文件"
+                data-tooltip="下载 Sketch 原文件"
                 aria-label="下载 Sketch 原文件"
               >
                 <Download size={16} />
@@ -567,7 +567,7 @@ export function App() {
             {doc && board && (
               <button
                 className="header-export primary"
-                title="导出给 AI"
+                data-tooltip="导出给 AI"
                 aria-label="AI 导出"
                 onClick={() => setShowExport(true)}
               >
@@ -581,7 +581,7 @@ export function App() {
                 href={SOURCE_REPO}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="GeekDesign 主仓库"
+                data-tooltip="GeekDesign 主仓库"
                 aria-label="在 GitHub 打开主仓库"
               >
                 <GitHubIcon />
@@ -620,7 +620,7 @@ export function App() {
             href={SOURCE_REPO}
             target="_blank"
             rel="noopener noreferrer"
-            title="在 GitHub 打开"
+            data-tooltip="在 GitHub 打开"
             aria-label={`在 GitHub 打开 ${productLabel}`}
           >
             <GitHubIcon />
@@ -773,7 +773,7 @@ export function App() {
                         type="button"
                         className="layer-search-clear"
                         aria-label="清除图层搜索"
-                        title="清除搜索"
+                        data-tooltip="清除搜索"
                         onClick={() => {
                           setSearch('');
                           layerSearch.current?.focus();
@@ -801,7 +801,7 @@ export function App() {
               type="button"
               className="viewer-panel-resize viewer-panel-resize-end"
               aria-label="调整导航栏宽度"
-              title="拖动调整宽度"
+              data-tooltip="拖动调整宽度"
               onPointerDown={(e) =>
                 beginPanelResize(e, {
                   startWidth: leftWidth,

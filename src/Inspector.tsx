@@ -42,7 +42,7 @@ function Value({
   return (
     <button
       className="property-row"
-      title={`复制${label}`}
+      data-tooltip={`复制${label}`}
       onClick={() => onCopy(copyValue ?? value)}
     >
       <span>{label}</span>
@@ -192,7 +192,7 @@ export function Inspector({
         <button
           className="inspector-copy"
           aria-label="复制全部 CSS"
-          title="复制全部 CSS"
+          data-tooltip="复制全部 CSS"
           onClick={() => onCopy(copyCSS)}
         >
           <Copy size={13} aria-hidden="true" />
@@ -204,7 +204,7 @@ export function Inspector({
             <h4>{section.label}</h4>
             <button
               className="inspector-copy"
-              title={`复制${section.label}代码`}
+              data-tooltip={`复制${section.label}代码`}
               aria-label={`复制${section.label}代码`}
               onClick={() => onCopy(section.code)}
             >
@@ -244,7 +244,7 @@ export function Inspector({
               />
               <button
                 className="inspector-copy"
-                title={downloading === r.ref ? '下载中…' : '下载原图'}
+                data-tooltip={downloading === r.ref ? '下载中…' : '下载原图'}
                 aria-label={`下载原图 ${l.name}`}
                 disabled={!!downloading}
                 onClick={() => void downloadOriginal(r.ref)}
@@ -274,7 +274,7 @@ export function Inspector({
           type="button"
           className="viewer-panel-resize viewer-panel-resize-start"
           aria-label="调整检查面板宽度"
-          title="拖动调整宽度"
+          data-tooltip="拖动调整宽度"
           onPointerDown={onResizePointerDown}
         />
       )}
@@ -288,7 +288,7 @@ export function Inspector({
                 <button
                   className="identity-copy inspector-copy"
                   aria-label="复制文案"
-                  title="复制文案"
+                  data-tooltip="复制文案"
                   onClick={() => onCopy(l.attributedString?.string || '')}
                 >
                   <Copy size={13} />
@@ -305,7 +305,7 @@ export function Inspector({
                   <h4>文案</h4>
                   <button
                     className="inspector-copy"
-                    title="复制文案"
+                    data-tooltip="复制文案"
                     aria-label="复制文案"
                     onClick={() => onCopy(l.attributedString?.string || '')}
                   >
@@ -333,7 +333,7 @@ export function Inspector({
                     className={
                       isContainer && (key === 'x' || key === 'y') ? 'secondary-position' : undefined
                     }
-                    title={`复制 ${key}`}
+                    data-tooltip={`复制 ${key}`}
                     onClick={() => onCopy(number(value))}
                   >
                     <small>{{ x: 'X', y: 'Y', width: 'W', height: 'H' }[key]}</small>
@@ -358,7 +358,8 @@ export function Inspector({
                         aria-selected={Math.min(activeRun, textStyles.length - 1) === i}
                         aria-controls="text-run-properties"
                         id={`text-run-${i}`}
-                        title={r.text}
+                        data-tooltip={r.text}
+                        data-tooltip-overflow
                         onClick={() => setActiveRun(i)}
                       >
                         {r.text.trim() || '空白片段'}
@@ -429,7 +430,7 @@ export function Inspector({
                           <h4>当前片段 CSS</h4>
                           <button
                             className="inspector-copy"
-                            title="复制当前片段 CSS"
+                            data-tooltip="复制当前片段 CSS"
                             aria-label="复制当前片段 CSS"
                             onClick={() => onCopy(runCode)}
                           >
@@ -456,7 +457,7 @@ export function Inspector({
                     <button
                       key={side}
                       className={`box-distance-${side}${spacing[side] < 0 ? ' negative' : ''}`}
-                      title={`复制${{ top: '上', right: '右', bottom: '下', left: '左' }[side]}边距离`}
+                      data-tooltip={`复制${{ top: '上', right: '右', bottom: '下', left: '左' }[side]}边距离`}
                       onClick={() => onCopy(number(spacing[side]))}
                     >
                       {number(spacing[side])}
@@ -465,7 +466,7 @@ export function Inspector({
                   <div className="box-distance-content">
                     <span>图层</span>
                     <button
-                      title="复制图层原始尺寸"
+                      data-tooltip="复制图层原始尺寸"
                       onClick={() => onCopy(`${number(l.frame.width)} × ${number(l.frame.height)}`)}
                     >
                       {number(l.frame.width)} × {number(l.frame.height)}
@@ -506,7 +507,7 @@ export function Inspector({
                       {colors.map((p, i) => {
                         const value = colorValue(p.color, p.opacity, colorMode);
                         return (
-                          <button key={i} title={`复制 ${value}`} onClick={() => onCopy(value)}>
+                          <button key={i} data-tooltip={`复制 ${value}`} onClick={() => onCopy(value)}>
                             <i style={{ background: cssColor(p.color, p.opacity) }} />
                             <span>{value}</span>
                             <small>{p.label}</small>

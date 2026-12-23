@@ -40,7 +40,8 @@ export function PageList({
             aria-selected={current}
             className={`page-list-item${current ? ' current' : ''}`}
             disabled={disabled}
-            title={page.name}
+            data-tooltip={page.name}
+            data-tooltip-overflow
             onClick={() => choose(page.id)}
           >
             <span className="page-list-icon">
